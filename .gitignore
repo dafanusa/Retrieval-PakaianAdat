@@ -1,6 +1,11 @@
-# Dataset utama (ukuran besar, jangan di-commit)
-dataset-pakaian-adat/
-**/dataset-pakaian-adat/
+# Foto yang dipakai oleh katalog Streamlit. Abaikan berkas non-gambar.
+/dataset-pakaian-adat/*/*
+!/dataset-pakaian-adat/*/*.[jJ][pP][gG]
+!/dataset-pakaian-adat/*/*.[jJ][pP][eE][gG]
+!/dataset-pakaian-adat/*/*.[pP][nN][gG]
+!/dataset-pakaian-adat/*/*.[wW][eE][bB][pP]
+# Foto di luar indeks eksperimen
+/dataset-pakaian-adat/Pakaian Adat Nusa Tenggara Barat (NTB)/ntb_54.jpg
 
 # Cache fitur & checkpoint model besar (dari notebook / Kaggle / CodeOcean)
 cbir_cache/
@@ -8,6 +13,11 @@ cbir_cache_v2/
 **/cbir_cache/
 cbir_*.npz
 cbir_*.pt
+# Empat artefak untuk deployment. Checkpoint .pt menggunakan Git LFS.
+!/models/cbir_hsv_glcm_lbp_hog_cache.npz
+!/models/cbir_deep_embeddings.npz
+!/models/cbir_frozen_embeddings.npz
+!/models/cbir_deep_best.pt
 student_*.pt
 student_*.npz
 *.pth
@@ -33,3 +43,5 @@ Thumbs.db
 .qa/
 models/*.safetensors
 .pytest_cache/
+.env
+.streamlit/secrets.toml
