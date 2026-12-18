@@ -18,7 +18,7 @@ Saat pertama kali membuka katalog, aplikasi memeriksa foto dan membuat indeks lo
 
 ## Data lokal
 
-Sertakan direktori `dataset-pakaian-adat/<folder daerah>/<foto>` dan berkas berikut dari eksperimen yang sama. Berkas besar tidak disimpan di Git.
+Streamlit membaca foto dari `dataset-pakaian-adat/<folder daerah>/<foto>` dan empat berkas di `models/`. Foto dan tiga arsip NPZ harus ikut dalam commit deployment. Checkpoint `cbir_deep_best.pt` menggunakan Git LFS. Saat menyiapkan salinan lokal, pasang Git LFS dan jalankan `git lfs pull` bila checkpoint masih berupa berkas penunjuk.
 
 | Berkas di models/ | Peran |
 | --- | --- |
