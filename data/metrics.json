@@ -1,0 +1,140 @@
+{
+  "summary": {
+    "project_title": "CBIR Pakaian Adat Indonesia Berbasis Fusi Fitur Warna, Tekstur, dan Bentuk",
+    "authors": "Rizqullah Atsir Dafa Childyasa Nusa & Ayesha Fahrelia Ningrum",
+    "institution": "Universitas Muhammadiyah Malang",
+    "total_images": 3685,
+    "total_classes": 37,
+    "train_count": 2948,
+    "val_count": 368,
+    "test_count": 369,
+    "split_ratio": "80% : 10% : 10%",
+    "features": {
+      "HSV": "Histogram Warna 3D (16x8x8 = 1024 bin)",
+      "GLCM": "Gray-Level Co-occurrence Matrix (32 level, 3 jarak, 4 sudut = 72 fitur)",
+      "LBP": "Local Binary Pattern Uniform (10 bin)",
+      "HOG": "Histogram of Oriented Gradients (9 orientasi, sel 16x16, blok 2x2 = 8100 fitur)"
+    },
+    "best_weights": {
+      "HSV": 0.75,
+      "GLCM": 0.0,
+      "LBP": 0.0,
+      "HOG": 0.25
+    },
+    "classification_metrics": {
+      "accuracy": 49.05,
+      "precision": 51.19,
+      "recall": 49.01,
+      "f1_score": 48.62
+    }
+  },
+  "models_comparison": [
+    {
+      "method": "Fusion 4 Fitur + Cosine",
+      "type": "Multimodal Fusion",
+      "mAP": 36.07,
+      "MRR": 40.05,
+      "P@1": 30.89,
+      "P@5": 16.04,
+      "P@10": 11.68,
+      "nDCG@5": 18.98,
+      "description": "Fusi berbobot terbaik (HSV 75% + HOG 25%) dengan normalisasi MinMax + L2"
+    },
+    {
+      "method": "HSV + Chi-Square",
+      "type": "Single Feature (Color Distance)",
+      "mAP": 36.89,
+      "MRR": 39.82,
+      "P@1": 29.00,
+      "P@5": 17.67,
+      "P@10": 12.63,
+      "nDCG@5": 20.10,
+      "description": "Jarak non-linear Chi-Square langsung pada histogram HSV 3D"
+    },
+    {
+      "method": "HSV + Histogram Intersection",
+      "type": "Single Feature (Color Distance)",
+      "mAP": 36.24,
+      "MRR": 39.99,
+      "P@1": 30.08,
+      "P@5": 17.07,
+      "P@10": 12.49,
+      "nDCG@5": 19.77,
+      "description": "Intersection similarity pada distribusi warna HSV 3D"
+    },
+    {
+      "method": "HSV + Cosine",
+      "type": "Single Feature (Color Vector)",
+      "mAP": 34.01,
+      "MRR": 37.85,
+      "P@1": 27.91,
+      "P@5": 15.66,
+      "P@10": 11.54,
+      "nDCG@5": 18.13,
+      "description": "Cosine similarity pada vektor HSV yang dinormalisasi MinMax + L2"
+    },
+    {
+      "method": "HOG + Cosine",
+      "type": "Single Feature (Shape/Edge)",
+      "mAP": 28.24,
+      "MRR": 31.83,
+      "P@1": 23.31,
+      "P@5": 9.70,
+      "P@10": 6.86,
+      "nDCG@5": 12.42,
+      "description": "Cosine similarity pada deskriptor gradien tepi HOG 8100 dimensi"
+    },
+    {
+      "method": "GLCM + Cosine",
+      "type": "Single Feature (Texture)",
+      "mAP": 21.61,
+      "MRR": 25.33,
+      "P@1": 15.18,
+      "P@5": 8.46,
+      "P@10": 6.69,
+      "nDCG@5": 9.82,
+      "description": "Cosine similarity pada properti statistik tekstur matriks co-occurrence"
+    },
+    {
+      "method": "LBP + Cosine",
+      "type": "Single Feature (Micro-Texture)",
+      "mAP": 17.47,
+      "MRR": 21.83,
+      "P@1": 13.82,
+      "P@5": 7.26,
+      "P@10": 5.96,
+      "nDCG@5": 8.31,
+      "description": "Cosine similarity pada distribusi pola biner lokal uniform 10 bin"
+    }
+  ],
+  "validation_ablation": [
+    {"HSV": 0.75, "GLCM": 0.00, "LBP": 0.00, "HOG": 0.25, "mAP": 34.51, "MRR": 38.20, "P@1": 27.72, "P@5": 15.49},
+    {"HSV": 0.50, "GLCM": 0.25, "LBP": 0.00, "HOG": 0.25, "mAP": 34.13, "MRR": 38.16, "P@1": 27.72, "P@5": 15.27},
+    {"HSV": 0.50, "GLCM": 0.00, "LBP": 0.00, "HOG": 0.50, "mAP": 33.98, "MRR": 37.21, "P@1": 26.63, "P@5": 15.05},
+    {"HSV": 0.25, "GLCM": 0.00, "LBP": 0.50, "HOG": 0.25, "mAP": 33.94, "MRR": 37.25, "P@1": 26.90, "P@5": 15.22},
+    {"HSV": 0.50, "GLCM": 0.00, "LBP": 0.25, "HOG": 0.25, "mAP": 33.79, "MRR": 37.52, "P@1": 26.63, "P@5": 15.27},
+    {"HSV": 0.25, "GLCM": 0.00, "LBP": 0.75, "HOG": 0.00, "mAP": 33.79, "MRR": 36.83, "P@1": 25.27, "P@5": 15.33},
+    {"HSV": 0.50, "GLCM": 0.00, "LBP": 0.50, "HOG": 0.00, "mAP": 33.69, "MRR": 36.68, "P@1": 25.54, "P@5": 15.54},
+    {"HSV": 0.25, "GLCM": 0.25, "LBP": 0.00, "HOG": 0.50, "mAP": 33.67, "MRR": 37.50, "P@1": 27.45, "P@5": 14.46},
+    {"HSV": 0.25, "GLCM": 0.50, "LBP": 0.25, "HOG": 0.00, "mAP": 33.65, "MRR": 37.00, "P@1": 25.54, "P@5": 15.38},
+    {"HSV": 0.25, "GLCM": 0.25, "LBP": 0.25, "HOG": 0.25, "mAP": 33.65, "MRR": 37.54, "P@1": 27.17, "P@5": 15.22}
+  ],
+  "top_provinces_f1": [
+    {"provinsi": "Bangka Belitung", "TP": 7, "TN": 357, "FP": 2, "FN": 3, "akurasi": 98.64, "precision": 77.78, "recall": 70.00, "f1": 73.68},
+    {"provinsi": "Gorontalo", "TP": 9, "TN": 353, "FP": 5, "FN": 2, "akurasi": 98.10, "precision": 64.29, "recall": 81.82, "f1": 72.00},
+    {"provinsi": "Sulawesi Tenggara", "TP": 6, "TN": 358, "FP": 2, "FN": 3, "akurasi": 98.64, "precision": 75.00, "recall": 66.67, "f1": 70.59},
+    {"provinsi": "Papua Barat", "TP": 6, "TN": 357, "FP": 3, "FN": 3, "akurasi": 98.37, "precision": 66.67, "recall": 66.67, "f1": 66.67},
+    {"provinsi": "Kalimantan Timur", "TP": 7, "TN": 354, "FP": 5, "FN": 3, "akurasi": 97.83, "precision": 58.33, "recall": 70.00, "f1": 63.64},
+    {"provinsi": "Aceh", "TP": 7, "TN": 352, "FP": 6, "FN": 4, "akurasi": 97.29, "precision": 53.85, "recall": 63.64, "f1": 58.33},
+    {"provinsi": "Bali", "TP": 6, "TN": 353, "FP": 6, "FN": 4, "akurasi": 97.29, "precision": 50.00, "recall": 60.00, "f1": 54.55},
+    {"provinsi": "Jawa Tengah", "TP": 5, "TN": 354, "FP": 5, "FN": 5, "akurasi": 97.29, "precision": 50.00, "recall": 50.00, "f1": 50.00}
+  ],
+  "province_regions": {
+    "Sumatera": ["Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Kepulauan Riau", "Jambi", "Sumatera Selatan", "Bangka Belitung", "Bengkulu", "Lampung"],
+    "Jawa": ["Dki Jakarta", "Banten", "Jawa Barat", "Jawa Tengah", "Di Yogyakarta", "Jawa Timur"],
+    "Bali & Nusa Tenggara": ["Bali", "Nusa Tenggara Barat (Ntb)", "Nusa Tenggara Timur (Ntt)"],
+    "Kalimantan": ["Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Utara"],
+    "Sulawesi": ["Sulawesi Utara", "Manado", "Gorontalo", "Sulawesi Tengah", "Sulawesi Barat", "Sulawesi Selatan", "Sulawesi Tenggara"],
+    "Maluku & Papua": ["Maluku", "Maluku Utara", "Papua", "Papua Barat", "Papua Selatan", "Papua Tengah", "Papua Pegunungan"]
+  }
+}

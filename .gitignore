@@ -1,0 +1,35 @@
+# Dataset utama (ukuran besar, jangan di-commit)
+dataset-pakaian-adat/
+**/dataset-pakaian-adat/
+
+# Cache fitur & checkpoint model besar (dari notebook / Kaggle / CodeOcean)
+cbir_cache/
+cbir_cache_v2/
+**/cbir_cache/
+cbir_*.npz
+cbir_*.pt
+student_*.pt
+student_*.npz
+*.pth
+
+# Output eksekusi notebook / CodeOcean
+results/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Local validation, encoder weights and browser checks
+.cache/
+.qa/
+models/*.safetensors
+.pytest_cache/

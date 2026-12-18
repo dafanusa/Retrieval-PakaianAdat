@@ -1,0 +1,173 @@
+.architecture {
+  margin: 34px 0 10px;
+  --bridge: clamp(24px, 2.5vw, 38px);
+  --wire: #b4925c;
+}
+.architecture .flex { margin-bottom: 16px; flex-wrap: wrap; gap: 4px 18px }
+.architecture h2 { font-size: clamp(26px, 2.5vw, 34px) }
+.pipeline {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr 1fr;
+  grid-template-rows: auto repeat(3, 1fr);
+  gap: 14px var(--bridge);
+  padding: clamp(16px, 1.8vw, 26px);
+  border: 1px solid #e2d4bd;
+  border-radius: 20px;
+  background: radial-gradient(#b8925b22 .9px, transparent 1px) 0 0 / 13px 13px, #fcfaf6;
+}
+.pipeline h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 15px/1.35 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--dark);
+  grid-row: 1;
+  padding-bottom: 4px;
+}
+.pipeline h3 b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 31px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wine);
+  color: #ffe6b8;
+  font: 700 12px var(--sans);
+}
+.pipeline .paired-heading { display: none }
+.pipeline .dataset, .pipeline .outputs { grid-row: 2 / 5; position: relative }
+.pipeline .dataset {
+  grid-column: 1;
+  text-align: center;
+  background: linear-gradient(160deg, #fff, #fff4dd);
+  border: 1px solid #dfc594;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pipeline .samples { display: flex; gap: 10px; margin-bottom: 18px }
+.pipeline figure { flex: 1; min-width: 0; margin: 0 }
+.pipeline figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 9px;
+}
+.pipeline figcaption { color: #704722; margin-top: 7px; font: 600 11px/1.4 var(--sans) }
+.pipeline .preprocess { padding-top: 16px; margin-top: 16px; border-top: 1px solid #e8d5b4 }
+.pipeline strong { display: block; font: 700 15px/1.4 var(--sans); color: var(--dark) }
+.pipeline .dataset > strong { font: 650 23px/1.2 var(--serif); color: var(--wine) }
+.pipeline p { font: 500 13px/1.6 var(--sans); color: #524a48; margin: 5px 0 0 }
+.pipeline .lane {
+  display: grid;
+  grid-column: 2 / 4;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--bridge);
+  position: relative;
+}
+.pipeline .jade { --ink: #196450; --edge: #a1cec0; --tint: #ebf7f1 }
+.pipeline .indigo { --ink: #295793; --edge: #acc5e6; --tint: #edf4fe }
+.pipeline .violet { --ink: #694299; --edge: #c8b4e1; --tint: #f4effb }
+.pipeline .outputs {
+  grid-column: 4;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 14px;
+  --ink: var(--wine);
+  --edge: #e6c3c9;
+  --tint: #fff5f4;
+}
+.pipeline .node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 16px;
+  background: var(--tint);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+}
+.pipeline .node strong { color: var(--ink) }
+.pipeline .node .ico { width: 19px; height: 19px; color: var(--ink) }
+.pipeline .lane-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  text-transform: uppercase;
+  font: 700 10px/1.5 var(--sans);
+  letter-spacing: .13em;
+  margin-bottom: 9px;
+}
+.pipeline .validation { background: white }
+.pipeline .outputs .ico { margin-bottom: 8px }
+.pipeline .highlight { background: var(--wine); border-color: var(--wine); --ink: #ffdda0 }
+.pipeline .highlight p { color: #fff9ec }
+.pipeline .lane:hover .node { border-color: var(--ink) }
+
+/* Connect each input branch, its validation step and the shared evaluation. */
+.pipeline .lane::before, .pipeline .lane::after, .pipeline .validation::before {
+  content: "";
+  position: absolute;
+  width: var(--bridge);
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  background: var(--wire);
+  clip-path: polygon(0 43%, calc(100% - 7px) 43%, calc(100% - 7px) 0, 100% 50%,
+                     calc(100% - 7px) 100%, calc(100% - 7px) 57%, 0 57%);
+}
+.pipeline .lane::before { right: 100% }
+.pipeline .lane::after { left: 100% }
+.pipeline .validation::before { right: 100%; background: var(--ink) }
+@media (min-width: 951px) {
+  .pipeline .outputs::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--bridge) / -2);
+    top: calc((100% - 28px) / 6);
+    bottom: calc((100% - 28px) / 6);
+    border-left: 1px solid var(--wire);
+  }
+}
+@media (max-width: 1100px) {
+  .pipeline .node, .pipeline .dataset { padding: 12px }
+  .pipeline h3 { font-size: 14px; gap: 7px }
+}
+@media (max-width: 950px) {
+  .pipeline { grid-template-columns: 1fr 1fr; grid-template-rows: none }
+  .pipeline h3 { grid-row: auto; font-size: 15px }
+  .pipeline .dataset, .pipeline .lane, .pipeline .outputs,
+  .pipeline .input-heading, .pipeline .output-heading { grid-row: auto; grid-column: 1/-1 }
+  .pipeline .dataset { display: grid; grid-template-columns: 35% 1fr; column-gap: 18px }
+  .pipeline .samples { grid-row: 1/5; margin: 0; align-items: center }
+  .pipeline .preprocess { margin-top: 9px; padding-top: 9px }
+  .pipeline .lane::before, .pipeline .lane::after { display: none }
+  .pipeline .outputs { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto }
+  .pipeline .feature-heading, .pipeline .output-heading { margin-top: 8px }
+  .pipeline .validation-heading { margin-top: 8px }
+}
+@media (max-width: 620px) {
+  .architecture { margin-top: 24px }
+  .architecture .flex { margin-bottom: 8px }
+  .pipeline { display: flex; flex-direction: column; padding: 14px; gap: 12px }
+  .pipeline .dataset { display: flex; padding: 16px }
+  .pipeline .samples { max-width: 275px; width: 100%; align-self: center; margin-bottom: 12px }
+  .pipeline .feature-heading, .pipeline .validation-heading { display: none }
+  .pipeline .paired-heading { display: flex; margin-top: 8px }
+  .pipeline .paired-heading b { flex-basis: 54px; aspect-ratio: auto; height: 31px; border-radius: 16px }
+  .pipeline .lane { display: flex; flex-direction: column }
+  .pipeline .node { padding: 15px }
+  .pipeline .lane .node:first-child { border-radius: 12px 12px 0 0 }
+  .pipeline .validation { border-radius: 0 0 12px 12px; border-top: none }
+  .pipeline .validation::before { display: none }
+  .pipeline .outputs { grid-template-columns: 1fr; gap: 10px }
+  .pipeline .outputs .node { display: block }
+  .pipeline .outputs .ico { float: left; margin-right: 8px }
+  .pipeline .outputs p { clear: both }
+}
